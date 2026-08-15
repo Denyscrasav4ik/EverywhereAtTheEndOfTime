@@ -9,7 +9,7 @@ using EverywhereAtTheEndOfTime.Extensions;
 
 namespace EverywhereAtTheEndOfTime;
 
-[BepInPlugin("denyscrasav4ik.thedumbfactory.eateot", "Everywhere at the End of Time", "1.0.0")]
+[BepInPlugin("denyscrasav4ik.thedumbfactory.eateot", "Everywhere at the End of Time", "1.0.1")]
 [BepInDependency("mtm101.rulerp.bbplus.baldidevapi", BepInDependency.DependencyFlags.SoftDependency)]
 public class EatEoTPlugin : BaseUnityPlugin
 {
@@ -92,15 +92,23 @@ public class EatEoTPlugin : BaseUnityPlugin
     {
         foreach (PosterObject poster in Resources.FindObjectsOfTypeAll<PosterObject>())
         {
-            if (poster.baseTexture.name.ToLower().Contains("baldispeaks"))
+            if (poster != null && poster.baseTexture != null)
             {
-                poster.baseTexture = baldiSaysTexture;
+                if (poster.baseTexture.name != null && poster.baseTexture.name.ToLower().Contains("baldispeaks"))
+                {
+                    poster.baseTexture = baldiSaysTexture;
+                }
             }
 
-            PosterTextData[] textData = poster.textData;
-            foreach (PosterTextData text in textData)
+            if (poster.textData != null)
             {
-                text.textKey = text.textKey.FilterText(localizeText: true);
+                foreach (PosterTextData text in poster.textData)
+                {
+                    if (text != null && text.textKey != null)
+                    {
+                        text.textKey = text.textKey.FilterText(localizeText: true);
+                    }
+                }
             }
         }
     }
