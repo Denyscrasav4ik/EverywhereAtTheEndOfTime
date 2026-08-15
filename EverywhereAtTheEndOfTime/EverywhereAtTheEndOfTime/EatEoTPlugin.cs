@@ -92,21 +92,21 @@ public class EatEoTPlugin : BaseUnityPlugin
     {
         foreach (PosterObject poster in Resources.FindObjectsOfTypeAll<PosterObject>())
         {
-            if (poster != null && poster.baseTexture != null)
+            if (poster != null)
             {
-                if (poster.baseTexture.name != null && poster.baseTexture.name.ToLower().Contains("baldispeaks"))
+                if (poster.baseTexture != null && poster.baseTexture.name != null && poster.baseTexture.name.ToLower().Contains("baldispeaks"))
                 {
                     poster.baseTexture = baldiSaysTexture;
                 }
-            }
 
-            if (poster.textData != null)
-            {
-                foreach (PosterTextData text in poster.textData)
+                if (poster.textData != null)
                 {
-                    if (text != null && text.textKey != null)
+                    foreach (PosterTextData text in poster.textData)
                     {
-                        text.textKey = text.textKey.FilterText(localizeText: true);
+                        if (text != null && text.textKey != null)
+                        {
+                            text.textKey = text.textKey.FilterText(localizeText: true);
+                        }
                     }
                 }
             }
