@@ -7,14 +7,19 @@ using EverywhereAtTheEndOfTime.Components;
 
 namespace EverywhereAtTheEndOfTime.Patches
 {
-    [HarmonyPatch(typeof(Elevator), "ButtonPressed")]
+    [HarmonyPatch(typeof(Elevator), "OpenForExitStateUpdate")]
     public static class FinalElevatorEndingPatch
     {
         [HarmonyPrefix]
-        public static bool Prefix(Elevator __instance)
+        public static bool Prefix(Elevator __instance, ElevatorManager ___manager)
         {
-            if (__instance.CurrentState == ElevatorState.OpenForExit)
+            if (__instance.ColliderGroup.HasPlayer)
             {
+                if (___manager.ShouldFail(__instance))
+                {
+                    return true;
+                }
+
                 MainGameManager? mgm = Singleton<BaseGameManager>.Instance as MainGameManager;
                 if (mgm != null && mgm.levelObject.finalLevel)
                 {
@@ -31,8 +36,6 @@ namespace EverywhereAtTheEndOfTime.Patches
 
         private static IEnumerator EndingSequence()
         {
-            EatEoTPlugin.disableGreyscale = true;
-
             AudioReverbZone reverb = Object.FindObjectOfType<AudioReverbZone>();
             if (reverb != null)
             {
@@ -78,9 +81,6 @@ namespace EverywhereAtTheEndOfTime.Patches
             }
 
             yield return new WaitForSecondsRealtime(5f);
-
-            EatEoTPlugin.disableGreyscale = false;
-
             Singleton<CoreGameManager>.Instance.ReturnToMenu();
         }
     }

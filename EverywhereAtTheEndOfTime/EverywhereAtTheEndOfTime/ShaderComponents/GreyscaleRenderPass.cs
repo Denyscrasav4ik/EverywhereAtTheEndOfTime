@@ -17,8 +17,6 @@ namespace EverywhereAtTheEndOfTime.ShaderComponents
 
         public override void Execute(ScriptableRenderContext context, ref RenderingData renderingData)
         {
-            if (EatEoTPlugin.disableGreyscale) return;
-
             if (greyscaleMaterial == null && EatEoTPlugin.greyscaleShader != null)
             {
                 greyscaleMaterial = CoreUtils.CreateEngineMaterial(EatEoTPlugin.greyscaleShader);

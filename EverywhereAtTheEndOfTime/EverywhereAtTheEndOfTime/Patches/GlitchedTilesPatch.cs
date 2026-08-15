@@ -36,7 +36,7 @@ public class GlitchedTilesPatch
             {
                 Cell cell = __instance.cells[x, z];
 
-                if (cell == null || cell.Null || !cell.TileLoaded) continue;
+                if (cell == null || cell.Null || !cell.TileLoaded || cell.room.name.Contains("Elevator")) continue;
 
                 if (rng.NextDouble() < shiftChance)
                 {

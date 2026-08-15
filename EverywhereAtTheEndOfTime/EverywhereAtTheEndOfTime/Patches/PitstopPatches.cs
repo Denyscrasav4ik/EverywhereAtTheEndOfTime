@@ -102,29 +102,4 @@ internal class PitstopPatches
             data.roomAssetsPlacements.Remove(currentFieldTrip.tripHub);
         }
     }
-
-    [HarmonyPatch("Initialize")]
-    [HarmonyPostfix]
-    private static void ClearItems(PitstopGameManager __instance)
-    {
-        if (__instance.fieldTripPickups != null)
-        {
-            foreach (Pickup pickup in __instance.fieldTripPickups)
-            {
-                if (pickup != null && pickup.gameObject != null)
-                {
-                    UnityEngine.Object.Destroy(pickup.gameObject);
-                }
-            }
-
-            __instance.fieldTripPickups.Clear();
-        }
-    }
-
-    [HarmonyPatch("SendJohnny")]
-    [HarmonyPrefix]
-    private static bool PreventJohnnyArrival()
-    {
-        return false;
-    }
 }

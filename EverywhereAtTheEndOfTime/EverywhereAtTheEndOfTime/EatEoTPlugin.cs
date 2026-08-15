@@ -9,7 +9,7 @@ using EverywhereAtTheEndOfTime.Extensions;
 
 namespace EverywhereAtTheEndOfTime;
 
-[BepInPlugin("denyscrasav4ik.thedumbfactory.eateot", "Everywhere at the End of Time", "1.0.1")]
+[BepInPlugin("denyscrasav4ik.thedumbfactory.eateot", "Everywhere at the End of Time", "1.0.2")]
 [BepInDependency("mtm101.rulerp.bbplus.baldidevapi", BepInDependency.DependencyFlags.SoftDependency)]
 public class EatEoTPlugin : BaseUnityPlugin
 {
@@ -22,8 +22,6 @@ public class EatEoTPlugin : BaseUnityPlugin
 
     public static Texture2D[] posterTextures { get; private set; } = default!;
     public static Texture2D baldiSaysTexture { get; private set; } = default!;
-
-    public static bool disableGreyscale = false;
 
     public static AudioClip staticNoise { get; private set; } = default!;
 
